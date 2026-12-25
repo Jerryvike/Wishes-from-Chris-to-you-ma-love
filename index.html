@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seasons Greetings & Jummah Mubarak | Powered by RTR DIGITAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #114b3c 0%, #09261f 55%, #04130f 100%);
+      color: #f8f5ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Gentle Falling Snow / Stars */
+    .sparkle {
+      position: fixed;
+      top: -10px;
+      color: rgba(246, 211, 101, 0.7);
+      font-size: 14px;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      width: 100%;
+      background: rgba(10, 38, 30, 0.85);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(212, 175, 55, 0.12);
+      backdrop-filter: blur(12px);
+      animation: fadeUp 1.1s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 50px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #f4d36e;
+      font-size: 0.78rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: #f9df8a;
+      margin-bottom: 8px;
+      line-height: 1.25;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #b7e0d0;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .divider {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 0 auto 24px;
+    }
+
+    .message {
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: #e9f2ed;
+      margin-bottom: 24px;
+    }
+
+    .message strong {
+      color: #f9df8a;
+      font-weight: 600;
+    }
+
+    .dua-box {
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 3px solid #d4af37;
+      border-right: 3px solid #d4af37;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 24px 0;
+      font-style: italic;
+      color: #fdf6dc;
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    /* Music Button */
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #d4af37, #f4d36e);
+      color: #09261f;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .music-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
+    }
+
+    /* RTR DIGITAL Promo Section */
+    .promo {
+      margin-top: 10px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .promo h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: #f9df8a;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .promo p {
+      font-size: 0.9rem;
+      color: #c8dfd5;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .service-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: #f5efe0;
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #d4af37;
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="badge">✨ Friday • December 25, 2026 ✨</div>
+
+    <h1>Merry Christmas &amp; Jummah Mubarak</h1>
+    <p class="subtitle">To all my cherished Muslim brothers, sisters, and friends</p>
+
+    <div class="divider"></div>
+
+    <p class="message">
+      Today is truly a blessed day. As we celebrate the warmth and joy of
+      <strong>Christmas</strong>, we also reflect on the blessing of this being the
+      <strong>last Friday of the month and the very last Friday of the year 2026</strong>.
+      May peace, love, and harmony continue to unite our hearts and homes.
+    </p>
+
+    <div class="dua-box">
+      “On this sacred final Jummah of 2026, may Allah hear every whisper of your heart,
+      forgive every shortcoming, ease every hidden burden, and <strong>accept all your secret Duahs</strong>.
+      May He open doors of barakah, good health, and endless success for you and your family in 2027. Ameen.”
+    </div>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+      🎵 Play Soft Christmas Chimes
+    </button>
+
+    <section class="promo">
+      <h2>Level Up Your Digital Future with RTR DIGITAL</h2>
+      <p>
+        Ready to step into 2027 with new skills and a stronger online presence?
+        Contact <strong>RTR DIGITAL</strong> today for:
+      </p>
+
+      <div class="services">
+        <div class="service-pill">🌐 Website Creating</div>
+        <div class="service-pill">🎬 Video Editing</div>
+        <div class="service-pill">🤖 AI Tutorials</div>
+        <div class="service-pill">🛡️ Ethical Hacking Class</div>
+      </div>
+    </section>
+
+    <div class="footer">Powered by RTR DIGITAL</div>
+  </main>
+
+  <script>
+    // 1. Gentle floating stars / snowflakes
+    const symbols = ['✦', '❄', '•', '✧'];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (6 + Math.random() * 8) + 's';
+      el.style.animationDelay = Math.random() * 5 + 's';
+      el.style.fontSize = (10 + Math.random() * 10) + 'px';
+      document.body.appendChild(el);
+    }
+
+    // 2. Soft Web Audio API Christmas Melody (no external MP3 needed)
+    let audioCtx = null;
+    let isPlaying = false;
+    let loopTimer = null;
+
+    // Gentle "We Wish You a Merry Christmas" melody (note freq in Hz, duration in sec)
+    const melody = [
+      [261.63, 0.35], // C4
+      [349.23, 0.35], // F4
+      [349.23, 0.18], // F4
+      [392.00, 0.18], // G4
+      [349.23, 0.18], // F4
+      [329.63, 0.18], // E4
+      [293.66, 0.35], // D4
+      [293.66, 0.35], // D4
+
+      [293.66, 0.35], // D4
+      [392.00, 0.35], // G4
+      [392.00, 0.18], // G4
+      [440.00, 0.18], // A4
+      [392.00, 0.18], // G4
+      [349.23, 0.18], // F4
+      [329.63, 0.35], // E4
+      [261.63, 0.35], // C4
+
+      [261.63, 0.35], // C4
+      [440.00, 0.35], // A4
+      [440.00, 0.18], // A4
+      [466.16, 0.18], // Bb4
+      [440.00, 0.18], // A4
+      [392.00, 0.18], // G4
+      [349.23, 0.35], // F4
+      [293.66, 0.35], // D4
+
+      [261.63, 0.18], // C4
+      [261.63, 0.18], // C4
+      [293.66, 0.35], // D4
+      [392.00, 0.35], // G4
+      [329.63, 0.35], // E4
+      [349.23, 0.70]  // F4
+    ];
+
+    function playMelody() {
+      if (!isPlaying) return;
+      let time = audioCtx.currentTime + 0.05;
+
+      melody.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        // Soft bell-like envelope
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.exponentialRampToValueAtTime(0.06, time + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur + 0.15);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + dur + 0.18);
+
+        time += dur;
+      });
+
+      const totalMs = (time - audioCtx.currentTime) * 1000 + 800;
+      loopTimer = setTimeout(playMelody, totalMs);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      if (!isPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isPlaying = true;
+        btn.textContent = '🔇 Pause Music';
+        playMelody();
+      } else {
+        isPlaying = false;
+        clearTimeout(loopTimer);
+        btn.textContent = '🎵 Play Soft Christmas Chimes';
+      }
+    }
+  </script>
+</body>
+</html>
+
+<footer class="footer">
+  Made with endless love, just for you. ❤️
+  <br>Christmas 2026 🎄
+  <br><br>
+  <span style="color:#ffd982; letter-spacing:2px;">
+    PUBLISHED BY Chris powered by RTR DC
+  </span>
+</footer>
